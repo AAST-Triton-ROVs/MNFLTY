@@ -39,7 +39,7 @@ void loop() {
   }
 
   if (phSensor.newReadingReady()) {
-    Serial.println("{\"type\":\"ph_reading\", \"value\":\"" + String(phSensor.getLastReading()) + "\"}");
+    Serial.println(phSensor.getLastReading());
   }
 
   String st = Serial.readStringUntil('\n');
