@@ -31,7 +31,9 @@ GRIPPER_DIR_PIN         D5
 GRIPPER_ENCODER_A_PIN   D4
 GRIPPER_ENCODER_B_PIN   D3
 PH_SENSOR_PIN           A0
-RESET_CONTROL_PIN       RESET
+RESET_CONTROL_PIN       D2 -> RESET
 ```
+
+** Note: the RESET pin should be connected with a pull up resistor (10k ohms) **
 
 ![arduino nano pinouts](.github/images/arduino-nano-pinout.png)
