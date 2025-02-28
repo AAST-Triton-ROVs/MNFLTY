@@ -3,20 +3,25 @@
 #include "pump.h"
 #include "ph_sensor.h"
 
-#define CAMERA_SERVO_PIN 5
-#define PUMP_IN_PIN 17
-#define PH_SENSOR_PIN 0
-#define RIGHT_SERVO_PIN 18
-#define LEFT_SERVO_PIN 19
-#define GRIPPER_PWM_PIN 23
-#define GRIPPER_DIR_PIN 22
+#define CAMERA_SERVO_PIN 11
+#define RIGHT_SERVO_PIN 10
+#define LEFT_SERVO_PIN 9
+#define PUMP_IN_PIN 8
+#define GRIPPER_PWM_PIN 6
+#define GRIPPER_DIR_PIN 5
 #define GRIPPER_ENCODER_A_PIN 4
-#define GRIPPER_ENCODER_B_PIN 21
+#define GRIPPER_ENCODER_B_PIN 3
+#define RESET_CONTROL_PIN 2
+#define PH_SENSOR_PIN A0
 
 Gripper gripper = Gripper(GRIPPER_DIR_PIN, GRIPPER_PWM_PIN, GRIPPER_ENCODER_A_PIN, GRIPPER_ENCODER_B_PIN, LEFT_SERVO_PIN, RIGHT_SERVO_PIN);
 Camera camera = Camera(CAMERA_SERVO_PIN);
 Pump pump = Pump(PUMP_IN_PIN);
 PHSensor phSensor = PHSensor(PH_SENSOR_PIN);
+
+void restart_arduino() {
+  digitalWrite(RESET_CONTROL_PIN, LOW);
+}
 
 void reset_all() {
   gripper.reset();
@@ -27,6 +32,8 @@ void reset_all() {
 void setup() {
   reset_all();
 
+  pinMode(RESET_CONTROL_PIN, OUTPUT);
+
   // Serial setup
   Serial.begin(115200);
   while (!Serial)
@@ -36,10 +43,6 @@ void setup() {
 void loop() {
   if (Serial.available() <= 0) {
     return;
-  }
-
-  if (phSensor.newReadingReady()) {
-    Serial.println(phSensor.getLastReading());
   }
 
   String st = Serial.readStringUntil('\n');
@@ -80,7 +83,7 @@ void loop() {
       pump.off();
       break;
     case 6:
-      phSensor.startReading();
+       Serial.println(phSensor.read());
       break;
 
     case 100:
@@ -88,7 +91,7 @@ void loop() {
       reset_all();
       break;
     case 1000:
-      ESP.restart();
+      restart_arduino();
       break;
   }
 }

@@ -1,4 +1,4 @@
-#include <ESP32Servo.h>
+#include <Servo.h>
 
 #ifndef GRIPPER
 #define GRIPPER

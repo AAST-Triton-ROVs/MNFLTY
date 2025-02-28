@@ -1,4 +1,4 @@
-#include <ESP32Servo.h>
+#include <Servo.h>
 
 #ifndef CAMERA
 #define CAMERA

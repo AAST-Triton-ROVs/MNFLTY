@@ -16,19 +16,22 @@
 | -5    | Turn pump off                      |
 | 6     | Start pH sensor reading            |
 | 100   | Reset motors                       |
-| 1000  | Restart ESP                        |
+| 1000  | Restart arduino                    |
 
 
 ## GPIO mappings:
 
 ```
-CAMERA_SERVO_PIN 5
-PUMP_IN_PIN 17
-PH_SENSOR_PIN 0
-RIGHT_SERVO_PIN 18
-LEFT_SERVO_PIN 19
-GRIPPER_PWM_PIN 23
-GRIPPER_DIR_PIN 22
-GRIPPER_ENCODER_A_PIN 4
-GRIPPER_ENCODER_B_PIN 21
+CAMERA_SERVO_PIN        D11
+RIGHT_SERVO_PIN         D10
+LEFT_SERVO_PIN          D9
+PUMP_IN_PIN             D8
+GRIPPER_PWM_PIN         D6
+GRIPPER_DIR_PIN         D5
+GRIPPER_ENCODER_A_PIN   D4
+GRIPPER_ENCODER_B_PIN   D3
+PH_SENSOR_PIN           A0
+RESET_CONTROL_PIN       RESET
 ```
+
+![arduino nano pinouts](".github/images/arduino-nano-pinout.png")
