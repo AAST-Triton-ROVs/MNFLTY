@@ -2,21 +2,21 @@
 
 ## Commands:
 
-| Code | Description                        |
-|------|------------------------------------|
-| 1    | Toggle close jaws                  |
-| -1   | Toggle open jaws                   |
-| 2    | Pitch up                           |
-| -2   | Pitch down                         |
-| 3    | Roll right                         |
-| -3   | Roll left                          |
-| 4    | Camera pitch up                    |
-| -4   | Camera pitch down                  |
-| 5    | Turn pump on                       |
-| -5   | Turn pump off                      |
-| 6    | Start pH sensor reading            |
-| 100  | Reset all                          |
-| 1000 | Restart ESP                        |
+| Code  | Description                        |
+|-------|------------------------------------|
+| 1     | Gripper toggle close jaws          |
+| -1    | Gripper toggle open jaws           |
+| 2     | Gripper pitch up                   |
+| -2    | Gripper pitch down                 |
+| 3     | Gripper roll right                 |
+| -3    | Gripper roll left                  |
+| 4     | Camera pitch up                    |
+| -4    | Camera pitch down                  |
+| 5     | Turn pump on                       |
+| -5    | Turn pump off                      |
+| 6     | Start pH sensor reading            |
+| 100   | Reset motors                       |
+| 1000  | Restart ESP                        |
 
 
 ## GPIO mappings:
