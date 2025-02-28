@@ -34,4 +34,4 @@ PH_SENSOR_PIN           A0
 RESET_CONTROL_PIN       RESET
 ```
 
-![arduino nano pinouts](".github/images/arduino-nano-pinout.png")
+![arduino nano pinouts](.github/images/arduino-nano-pinout.png)
