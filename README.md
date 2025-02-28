@@ -1,3 +1,26 @@
+# Manfaloty
+
+## Commands:
+
+| Code | Description                        |
+|------|------------------------------------|
+| 1    | Toggle close jaws                  |
+| -1   | Toggle open jaws                   |
+| 2    | Pitch up                           |
+| -2   | Pitch down                         |
+| 3    | Roll right                         |
+| -3   | Roll left                          |
+| 4    | Camera pitch up                    |
+| -4   | Camera pitch down                  |
+| 5    | Turn pump on                       |
+| -5   | Turn pump off                      |
+| 6    | Start pH sensor reading            |
+| 100  | Reset all                          |
+| 1000 | Restart ESP                        |
+
+
+## GPIO mappings:
+
 ```
 CAMERA_SERVO_PIN 5
 PUMP_IN_PIN 17
