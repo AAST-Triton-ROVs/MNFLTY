@@ -7,6 +7,8 @@ private:
 
 public:
   PHSensor(unsigned sensorPin);
+
+  PHSensor();
   
   float read();
 };

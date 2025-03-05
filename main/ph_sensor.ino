@@ -20,3 +20,5 @@ float PHSensor::read() {
 PHSensor::PHSensor(unsigned sensorPin) {
   _sensorPin = sensorPin;
 }
+
+PHSensor::PHSensor() {}

@@ -1,9 +1,9 @@
 #include "gripper.h"
 
-#define MIN_SERVO_ANGLE 6
-#define MAX_SERVO_ANGLE 179
+#define MIN_SERVO_ANGLE 0
+#define MAX_SERVO_ANGLE 180
 #define INC_DEC 20
-#define STARTING_ANGLE 93
+#define STARTING_ANGLE 90
 #define GRIPPER_JAW_PWM 150
 
 void Gripper::_setJawPWM(unsigned pwm) {
@@ -20,13 +20,13 @@ void Gripper::_updateServos() {
 }
 
 void Gripper::_updateJaws() {
-  if (_moveServos) {
+  if (_moveMotor) {
     _setJawPWM(GRIPPER_JAW_PWM);
   } else {
     _setJawPWM(0);
   }
 
-  if (_servoDirectionForward) {
+  if (_motorDirectionForward) {
     _setJawDirection(true);
   } else {
     _setJawDirection(false);
@@ -35,7 +35,7 @@ void Gripper::_updateJaws() {
 
 Gripper::Gripper(unsigned jawDIRPin, unsigned jawPWMPin, unsigned jawEncoderAPin, unsigned jawEncoderBPin, unsigned leftServoPWMPin, unsigned rightServoPWMPin) {
   _leftServoAngle = _rightServoAngle = STARTING_ANGLE;
-  _moveServos = _servoDirectionForward = false;
+  _moveMotor = _motorDirectionForward = false;
   _jawEncoderAPin = jawEncoderAPin;
   _jawEncoderBPin = jawEncoderBPin;
   _jawDIRPin = jawDIRPin;
@@ -48,17 +48,21 @@ Gripper::Gripper(unsigned jawDIRPin, unsigned jawPWMPin, unsigned jawEncoderAPin
 
   _leftServo.attach(leftServoPWMPin);
   _rightServo.attach(rightServoPWMPin);
+
+  // reset();
 }
 
+Gripper::Gripper(){};
+
 void Gripper::openJaws() {
-  _moveServos = true;
-  _servoDirectionForward = true;
+  _moveMotor = true;
+  _motorDirectionForward = true;
 
   _updateJaws();
 }
 
 void Gripper::toggleOpenJaws() {
-  if (_moveServos) {
+  if (_moveMotor && _motorDirectionForward) {
     stopJaws();
     return;
   }
@@ -67,14 +71,14 @@ void Gripper::toggleOpenJaws() {
 }
 
 void Gripper::closeJaws() {
-  _moveServos = true;
-  _servoDirectionForward = false;
+  _moveMotor = true;
+  _motorDirectionForward = false;
 
   _updateJaws();
 }
 
 void Gripper::toggleCloseJaws() {
-  if (_moveServos) {
+  if (_moveMotor && !_motorDirectionForward) {
     stopJaws();
     return;
   }
@@ -83,7 +87,7 @@ void Gripper::toggleCloseJaws() {
 }
 
 void Gripper::stopJaws() {
-  _moveServos = false;
+  _moveMotor = false;
   _updateJaws();
 }
 
@@ -126,8 +130,9 @@ void Gripper::rollCounterClockwise() {
 void Gripper::reset() {
   _leftServoAngle = STARTING_ANGLE;
   _rightServoAngle = STARTING_ANGLE;
-  _moveServos = false;
+  _leftServo.write(STARTING_ANGLE);
+  _rightServo.write(STARTING_ANGLE);
+  _moveMotor = false;
 
-  _updateServos();
   _updateJaws();
 }

@@ -14,6 +14,8 @@ Camera::Camera(unsigned servoPWMPin) {
   _cameraServoAngle = STARTING_ANGLE;
 }
 
+Camera::Camera() {}
+
 void Camera::pitchUp() {
   if (_cameraServoAngle + INC_DEC <= MAX_SERVO_ANGLE) {
     _cameraServoAngle += INC_DEC;

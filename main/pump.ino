@@ -5,12 +5,14 @@ Pump::Pump(unsigned inPin) {
   _inPin = inPin;
 
   pinMode(_inPin, OUTPUT);
-  off();
 }
+
+Pump::Pump() {}
+
 void Pump::on() {
-  digitalWrite(_inPin, true);
+  digitalWrite(_inPin, false);
 }
 
 void Pump::off() {
-  digitalWrite(_inPin, false);
+  digitalWrite(_inPin, true);
 }

@@ -12,6 +12,8 @@ private:
 public:
   Camera(unsigned servoPWMPin);
 
+  Camera();
+
   void pitchUp();
 
   void pitchDown();

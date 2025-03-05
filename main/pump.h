@@ -7,6 +7,8 @@ private:
 public:
   Pump(unsigned inPin);
 
+  Pump();
+
   void on();
 
   void off();
