@@ -5,38 +5,22 @@
 
 class Gripper {
 private:
-  Servo _leftServo, _rightServo;
-  bool _moveMotor, _motorDirectionForward;
-  unsigned _jawPWMPin, _jawDIRPin, _jawEncoderAPin, _jawEncoderBPin;
-  int _leftServoAngle, _rightServoAngle;
-
-  void _setJawPWM(unsigned pwm);
-
-  void _setJawDirection(bool forward);
+  Servo _leftServo, _rightServo, _jawServo;
+  int _leftServoAngle, _rightServoAngle, _jawServoAngle;
 
   void _updateServos();
 
-  void _updateJaws();
 public:
   Gripper(
-    unsigned jawDIRPin, 
-    unsigned jawPWMPin, 
-    unsigned jawEncoderAPin,
-    unsigned jawEncoderBPin, 
     unsigned leftServoPWMPin, 
-    unsigned rightServoPWMPin);
+    unsigned rightServoPWMPin,
+    unsigned jawServoPWMPin);
   
   Gripper();
 
   void openJaws();
 
-  void toggleOpenJaws();
-
   void closeJaws();
-
-  void toggleCloseJaws();
-
-  void stopJaws();
 
   void pitchUp();
 

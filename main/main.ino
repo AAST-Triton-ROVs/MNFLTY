@@ -6,11 +6,8 @@
 #define CAMERA_SERVO_PIN 11
 #define RIGHT_SERVO_PIN 10
 #define LEFT_SERVO_PIN 9
+#define GRIPPER_SERVO_PIN 6
 #define PUMP_IN_PIN 8
-#define GRIPPER_PWM_PIN 6
-#define GRIPPER_DIR_PIN 5
-#define GRIPPER_ENCODER_A_PIN 4
-#define GRIPPER_ENCODER_B_PIN 3
 #define RESET_CONTROL_PIN 2
 #define PH_SENSOR_PIN A0
 
@@ -30,13 +27,14 @@ void reset_all() {
 }
 
 void setup() {
-  gripper = Gripper(GRIPPER_DIR_PIN, GRIPPER_PWM_PIN, GRIPPER_ENCODER_A_PIN, GRIPPER_ENCODER_B_PIN, LEFT_SERVO_PIN, RIGHT_SERVO_PIN);
+  gripper = Gripper(LEFT_SERVO_PIN, RIGHT_SERVO_PIN, GRIPPER_SERVO_PIN);
   camera = Camera(CAMERA_SERVO_PIN);
   pump = Pump(PUMP_IN_PIN);
   phSensor = PHSensor(PH_SENSOR_PIN);
 
   reset_all();
   pinMode(RESET_CONTROL_PIN, OUTPUT);
+  digitalWrite(RESET_CONTROL_PIN, HIGH);
 
   // Serial setup
   Serial.begin(115200);
@@ -53,10 +51,10 @@ void loop() {
   int command = st.toInt();
   switch (command) {
     case 1:
-      gripper.toggleCloseJaws();
+      gripper.closeJaws();
       break;
     case -1:
-      gripper.toggleOpenJaws();
+      gripper.openJaws();
       break;
     case 2:
       // pitch up
