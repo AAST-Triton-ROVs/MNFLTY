@@ -4,7 +4,7 @@
 #define MAX_SERVO_ANGLE 180
 #define INC_DEC 20
 #define STARTING_ANGLE 90
-#define GRIPPER_JAW_PWM 150
+#define GRIPPER_JAW_PWM 255
 
 void Gripper::_setJawPWM(unsigned pwm) {
   analogWrite(_jawPWMPin, pwm);
