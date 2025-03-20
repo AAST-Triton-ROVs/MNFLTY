@@ -48,13 +48,18 @@ void loop() {
   }
 
   String st = Serial.readStringUntil('\n');
+  if (st == "HELLO") {
+    Serial.write("ITS_ME\n");
+    return;
+  }
+
   int command = st.toInt();
   switch (command) {
     case 1:
-      gripper.closeJaws();
+      gripper.openJaws();
       break;
     case -1:
-      gripper.openJaws();
+      gripper.closeJaws();
       break;
     case 2:
       // pitch up
@@ -85,7 +90,7 @@ void loop() {
       pump.off();
       break;
     case 6:
-       Serial.println(phSensor.read());
+      Serial.println(phSensor.read());
       break;
 
     case 100:
