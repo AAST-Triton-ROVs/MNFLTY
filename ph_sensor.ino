@@ -7,7 +7,8 @@
 #define LED 13
 #define samplingInterval 20
 #define printInterval 800
-#define ArrayLenth 40     //times of collection
+#define ArrayLenth 40  //times of collection
+
 int pHArray[ArrayLenth];  //Store the average value of the sensor feedback
 int pHArrayIndex = 0;
 double avergearray(int* arr, int number) {
@@ -50,8 +51,9 @@ double avergearray(int* arr, int number) {
   }  //if
   return avg;
 }
+
 float PHSensor::read() {
-static unsigned long samplingTime = millis();
+  static unsigned long samplingTime = millis();
   static unsigned long printTime = millis();
   static float pHValue, voltage;
   if (millis() - samplingTime > samplingInterval) {
@@ -67,10 +69,10 @@ static unsigned long samplingTime = millis();
   }
 }
 
-
-
-PHSensor::PHSensor(unsigned sensorPin) {
+void PHSensor::attach(unsigned sensorPin) {
   _sensorPin = sensorPin;
 }
 
-PHSensor::PHSensor() {}
+PHSensor::PHSensor() {
+  _sensorPin = 0;
+}

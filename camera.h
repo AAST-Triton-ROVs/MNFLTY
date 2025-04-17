@@ -6,13 +6,10 @@ class Camera {
 private:
   Servo _cameraServo;
   unsigned _cameraServoAngle;
-
-  void _updateServo();
-
 public:
-  Camera(unsigned servoPWMPin);
-
   Camera();
+
+  void attach(unsigned);
 
   void pitchUp();
 

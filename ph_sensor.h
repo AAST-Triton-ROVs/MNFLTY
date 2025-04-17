@@ -3,13 +3,13 @@
 
 class PHSensor {
 private:
-  unsigned _sensorPin;;
+  unsigned _sensorPin;
 
 public:
-  PHSensor(unsigned sensorPin);
-
   PHSensor();
-  
+
+  void attach(unsigned);
+
   float read();
 };
 

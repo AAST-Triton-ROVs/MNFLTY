@@ -1,34 +1,33 @@
 #include "gripper.h"
 
-#define INC_DEC 20
-#define STARTING_ANGLE 90
-#define JAW_STARTING_ANGLE 176
+#define INC_DEC 10
+#define JAW_STARTING_ANGLE 90
+#define MAX_SERVO_ANGLE 176
+#define MIN_SERVO_ANGLE 6
+#define MS_PER_MOVEMENT 100
+#define NEUTRAL_PWM 1500
+#define MAX_PWM 1800
+#define MIN_PWM 1200
 
-void Gripper::_updateServos() {
-  _leftServo.write(_leftServoAngle);
-  _rightServo.write(_rightServoAngle);
-  _jawServo.write(_jawServoAngle);
-}
-
-Gripper::Gripper(unsigned leftServoPWMPin, unsigned rightServoPWMPin, unsigned jawServoPWMPin) {
-  _leftServoAngle = _rightServoAngle = STARTING_ANGLE;
-  _jawServoAngle = JAW_STARTING_ANGLE;
-
+void Gripper::attach(unsigned leftServoPWMPin, unsigned rightServoPWMPin, unsigned jawServoPWMPin) {
   _leftServo.attach(leftServoPWMPin);
   _rightServo.attach(rightServoPWMPin);
   _jawServo.attach(jawServoPWMPin);
-
-  // reset();
 }
 
-Gripper::Gripper(){};
+Gripper::Gripper() {
+  _jawServoAngle = JAW_STARTING_ANGLE;
+
+  _currentOperation = 0;
+  _stopTime = _currentTime = 0;
+};
 
 void Gripper::openJaws() {
   if (_jawServoAngle + INC_DEC <= MAX_SERVO_ANGLE) {
     _jawServoAngle += INC_DEC;
   }
 
-  _updateServos();
+  _jawServo.write(_jawServoAngle);
 }
 
 void Gripper::closeJaws() {
@@ -36,44 +35,90 @@ void Gripper::closeJaws() {
     _jawServoAngle -= INC_DEC;
   }
 
-  _updateServos();
+  _jawServo.write(_jawServoAngle);
 }
 
 void Gripper::pitchUp() {
-  _leftServoAngle += INC_DEC;
-  _rightServoAngle += INC_DEC;
+  if (_currentOperation == 2) {
+    _stopTime += MS_PER_MOVEMENT;
+    return;
+  }
 
-  _updateServos();
+  _stopTime = millis() + MS_PER_MOVEMENT;
+  _currentOperation = 2;
+  _leftServo.writeMicroseconds(MAX_PWM);
+  _rightServo.writeMicroseconds(MIN_PWM);
 }
 
 void Gripper::pitchDown() {
+  if (_currentOperation == -2) {
+    _stopTime += MS_PER_MOVEMENT;
+    return;
+  }
 
-  _leftServoAngle -= INC_DEC;
-  _rightServoAngle -= INC_DEC;
-
-  _updateServos();
+  _stopTime = millis() + MS_PER_MOVEMENT;
+  _currentOperation = -2;
+  _leftServo.writeMicroseconds(MIN_PWM);
+  _rightServo.writeMicroseconds(MAX_PWM);
 }
 
 void Gripper::rollClockwise() {
+  if (_currentOperation == 3) {
+    _stopTime += MS_PER_MOVEMENT;
+    return;
+  }
 
-  _leftServoAngle -= INC_DEC;
-  _rightServoAngle += INC_DEC;
-
-  _updateServos();
+  _stopTime = millis() + MS_PER_MOVEMENT;
+  _currentOperation = 3;
+  _leftServo.writeMicroseconds(MAX_PWM);
+  _rightServo.writeMicroseconds(MAX_PWM);
 }
 
 void Gripper::rollCounterClockwise() {
+  if (_currentOperation == -3) {
+    _stopTime += MS_PER_MOVEMENT;
+    return;
+  }
 
-  _leftServoAngle += INC_DEC;
-  _rightServoAngle -= INC_DEC;
+  _stopTime = millis() + MS_PER_MOVEMENT;
+  _currentOperation = -3;
+  _leftServo.writeMicroseconds(MIN_PWM);
+  _rightServo.writeMicroseconds(MIN_PWM);
+}
 
-  _updateServos();
+void Gripper::stopServos() {
+  _leftServo.writeMicroseconds(NEUTRAL_PWM);
+  _rightServo.writeMicroseconds(NEUTRAL_PWM);
+}
+
+void Gripper::update() {
+  _currentTime = millis();
+  if (_currentTime >= _stopTime) {
+    stopServos();
+    _currentOperation = 0;
+    return;
+  }
+
+  switch (_currentOperation) {
+    case 2:
+      _leftServo.writeMicroseconds(MAX_PWM);
+      _rightServo.writeMicroseconds(MIN_PWM);
+      break;
+    case -2:
+      _leftServo.writeMicroseconds(MIN_PWM);
+      _rightServo.writeMicroseconds(MAX_PWM);
+      break;
+    case 3:
+      _leftServo.writeMicroseconds(MAX_PWM);
+      _rightServo.writeMicroseconds(MAX_PWM);
+      break;
+    case -3:
+      _leftServo.writeMicroseconds(MIN_PWM);
+      _rightServo.writeMicroseconds(MIN_PWM);
+      break;
+  };
 }
 
 void Gripper::reset() {
-  _leftServoAngle = STARTING_ANGLE;
-  _rightServoAngle = STARTING_ANGLE;
-  _jawServoAngle = JAW_STARTING_ANGLE;
-
-  _updateServos();
+  _jawServo.write(JAW_STARTING_ANGLE);
 }

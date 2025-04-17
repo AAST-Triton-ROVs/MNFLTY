@@ -1,18 +1,18 @@
 #include "pump.h"
 
-
-Pump::Pump(unsigned inPin) {
-  _inPin = inPin;
-
-  pinMode(_inPin, OUTPUT);
+void Pump::attach(unsigned controlPin) {
+  _controlPin = controlPin;
+  pinMode(controlPin, OUTPUT);
 }
 
-Pump::Pump() {}
+Pump::Pump() {
+  _controlPin = 0;
+}
 
 void Pump::on() {
-  digitalWrite(_inPin, false);
+  digitalWrite(_controlPin, LOW);
 }
 
 void Pump::off() {
-  digitalWrite(_inPin, true);
+  digitalWrite(_controlPin, HIGH);
 }

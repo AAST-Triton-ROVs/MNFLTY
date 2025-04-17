@@ -3,11 +3,11 @@
 
 class Pump {
 private:
-  unsigned _inPin;
+  unsigned _controlPin;
 public:
-  Pump(unsigned inPin);
-
   Pump();
+
+  void attach(unsigned);
 
   void on();
 
