@@ -1,4 +1,4 @@
-# Manfaloty
+![Banner](./.github/banner.png)
 
 ## Commands:
 
