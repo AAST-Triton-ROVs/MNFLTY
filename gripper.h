@@ -5,10 +5,9 @@
 
 class Gripper {
 private:
-  Servo _leftServo, _rightServo, _jawServo;
-  int _jawServoAngle, _currentOperation;
-  unsigned long _stopTime, _currentTime;
-public:  
+  Servo _jawServo;
+  int _jawServoAngle;
+public:
   Gripper();
 
   void attach(unsigned, unsigned, unsigned);
@@ -17,17 +16,7 @@ public:
 
   void closeJaws();
 
-  void pitchUp();
-
-  void pitchDown();
-
-  void rollClockwise();
-
-  void rollCounterClockwise();
-
   void stopServos();
-
-  void update();
 
   void reset();
 };
