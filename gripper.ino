@@ -10,7 +10,7 @@ void Gripper::attach(unsigned jawServoPWMPin) {
 }
 
 Gripper::Gripper() {
-  _jawServoAngle = JAW_STARTING_ANGLE;
+  _jawServoAngle = SERVO_STARTING_ANGLE;
 };
 
 void Gripper::openJaws() {

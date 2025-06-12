@@ -10,13 +10,11 @@ private:
 public:
   Gripper();
 
-  void attach(unsigned, unsigned, unsigned);
+  void attach(unsigned);
 
   void openJaws();
 
   void closeJaws();
-
-  void stopServos();
 
   void reset();
 };
