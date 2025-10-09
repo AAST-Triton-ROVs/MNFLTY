@@ -3,7 +3,7 @@
 #define INC_DEC 10
 #define MAX_SERVO_ANGLE 176
 #define MIN_SERVO_ANGLE 6
-#define SERVO_STARTING_ANGLE 176
+#define SERVO_STARTING_ANGLE 90
 
 void Gripper::attach(unsigned jawServoPWMPin) {
   _jawServo.attach(jawServoPWMPin);

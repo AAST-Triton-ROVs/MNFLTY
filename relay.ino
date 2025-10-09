@@ -1,18 +1,18 @@
-#include "led.h"
+#include "relay.h"
 
-void Led::attach(unsigned controlPin) {
+void Relay::attach(unsigned controlPin) {
   _controlPin = controlPin;
   pinMode(controlPin, OUTPUT);
 }
 
-Led::Led() {
+Relay::Relay() {
   _controlPin = 0;
 }
 
-void Led::on() {
+void Relay::on() {
   digitalWrite(_controlPin, LOW);
 }
 
-void Led::off() {
+void Relay::off() {
   digitalWrite(_controlPin, HIGH);
 }

@@ -1,11 +1,11 @@
-#ifndef LED
-#define LED
+#ifndef RELAY
+#define RELAY
 
-class Led {
+class Relay {
 private:
   unsigned _controlPin;
 public:
-  Led();
+  Relay();
 
   void attach(unsigned);
 
