@@ -9,7 +9,9 @@
 
 ## Overview
 
-MNFLTY is an Arduino-based control system designed for remotely operated vehicles (ROVs) or similar robotics projects. It provides control over a gripper, pump, LED, and pH sensor, allowing for precise manipulation and environmental monitoring. The project is modular, with separate files for each hardware component, making it easy to extend or modify.
+MNFLTY is an Arduino-based payload control system designed for remotely operated vehicles (ROVs). It provides control over a gripper, pump, LED, and pH sensor, allowing for precise manipulation and environmental monitoring. The project is modular, with separate files for each hardware component, making it easy to extend or modify.
+
+> **⚠️ Maintenance Status:** This project is no longer actively maintained as the 2025 MATE ROV season has ended. There may or may not be any further changes to the code.
 
 ## Features
 - Gripper control (open/close)
