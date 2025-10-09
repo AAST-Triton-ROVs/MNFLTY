@@ -1,23 +1,19 @@
 #include "gripper.h"
-#include "pump.h"
+#include "relay.h"
 #include "ph_sensor.h"
-#include "led.h"
 #include <avr/wdt.h>
 
 #define JAW_SERVO_PIN 6
-#define LED_CONTROL_PIN 9
-#define PUMP_CONTROL_PIN 8
+#define RELAY_CONTROL_PIN 8
 #define PH_SENSOR_PIN A0
 
 Gripper gripper;
-Pump pump;
-Led led;
+Relay relay;
 PHSensor phSensor;
 
 void reset_peripherals() {
   gripper.reset();
-  pump.off();
-  led.off();
+  relay.off();
 }
 
 void reset_arduino() {
@@ -28,9 +24,8 @@ void reset_arduino() {
 
 void setup() {
   gripper.attach(JAW_SERVO_PIN);
-  pump.attach(PUMP_CONTROL_PIN);
+  relay.attach(RELAY_CONTROL_PIN);
   phSensor.attach(PH_SENSOR_PIN);
-  led.attach(LED_CONTROL_PIN);
 
   reset_peripherals();
 
@@ -53,18 +48,12 @@ void loop() {
       gripper.closeJaws();
       break;
     case 2:
-      pump.on();
+      relay.on();
       break;
     case -2:
-      pump.off();
+      relay.off();
       break;
     case 3:
-      led.on();
-      break;
-    case -3:
-      led.off();
-      break;
-    case 4:
       Serial.println(phSensor.read());
       break;
     case 100:
